@@ -1,0 +1,31 @@
+services:
+  proxy:
+    build:
+      context: .
+      target: proxy
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./config.docker.json:/app/config.json
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+
+  backend1:
+    build:
+      context: .
+      target: testserver
+    command: ["-port", "8081"]
+
+  backend2:
+    build:
+      context: .
+      target: testserver
+    command: ["-port", "8082"]
+
+  backend3:
+    build:
+      context: .
+      target: testserver
+    command: ["-port", "8083"]
